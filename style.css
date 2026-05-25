@@ -1,0 +1,171 @@
+/* --- CSS Variables for Theming --- */
+:root {
+    --bg-gradient-start: #0f172a;
+    --bg-gradient-end: #1e1b4b;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-glow: rgba(56, 189, 248, 0.5);
+    --accent-color: #38bdf8;
+    --accent-secondary: #818cf8;
+    --font-text: 'Inter', sans-serif;
+    --font-numbers: 'Orbitron', sans-serif;
+}
+
+/* --- Base Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* --- Body Styling --- */
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+    font-family: var(--font-text);
+    color: var(--text-primary);
+    overflow: hidden;
+    /* Smooth fade-in effect on page load */
+    animation: fadeInPage 1.5s ease-in-out;
+}
+
+@keyframes fadeInPage {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* --- Glassmorphism Container --- */
+.clock-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px); /* Glass blur effect */
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 50px 70px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 
+                0 0 20px var(--accent-glow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Smooth hover effect */
+.clock-container:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 35px 60px -15px rgba(0, 0, 0, 0.7), 
+                0 0 40px rgba(56, 189, 248, 0.6);
+}
+
+/* --- Date Section --- */
+.date-section {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Highlighted current day */
+.day {
+    font-size: 2.2rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: linear-gradient(to right, var(--accent-color), var(--accent-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0px 4px 10px rgba(56, 189, 248, 0.2);
+}
+
+.full-date {
+    font-size: 1.3rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+/* --- Time Section --- */
+.time-section {
+    font-family: var(--font-numbers);
+    font-size: 5.5rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+/* Animated blinking colon */
+.colon {
+    animation: blink 1s step-end infinite;
+    margin-bottom: 12px;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* AM/PM indicator */
+#ampm {
+    font-size: 1.6rem;
+    font-family: var(--font-text);
+    font-weight: 600;
+    margin-left: 15px;
+    color: var(--accent-color);
+    align-self: flex-end;
+    margin-bottom: 20px;
+}
+
+/* --- Responsive Design --- */
+
+/* Tablet */
+@media (max-width: 900px) {
+    .clock-container {
+        padding: 40px 50px;
+    }
+    .time-section {
+        font-size: 4rem;
+    }
+    .day {
+        font-size: 1.8rem;
+    }
+    .full-date {
+        font-size: 1.1rem;
+    }
+    #ampm {
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .clock-container {
+        padding: 30px 20px;
+        width: 90%;
+        gap: 20px;
+    }
+    .time-section {
+        font-size: 2.8rem;
+        gap: 4px;
+    }
+    .day {
+        font-size: 1.4rem;
+    }
+    .full-date {
+        font-size: 1rem;
+    }
+    #ampm {
+        font-size: 1rem;
+        margin-left: 8px;
+        margin-bottom: 10px;
+    }
+}
